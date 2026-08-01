@@ -101,10 +101,10 @@ DELETE /api/categories/:id               Deletar
 ### Tabelas Banco
 
 ```sql
-CREATE TABLE properties {
+CREATE TABLE properties (
   id, address, type, status, purchase_value, market_value, 
   acquisition_date, notes, created_at
-}
+)
 
 CREATE TABLE property_transactions {
   id, property_id, type (compra|venda|leilao|aluguel|reforma),
