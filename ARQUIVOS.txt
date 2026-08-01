@@ -1,0 +1,212 @@
+═══════════════════════════════════════════════════════════════════════════════
+   OPPTIMA MANAGER - ESTRUTURA DE ARQUIVOS E PASTAS
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 opptima-manager/
+│
+├── 📄 CLAUDE.md                    ⭐ LEIA PRIMEIRO - Guia técnico para Claude
+├── 📄 README.md                    Setup e instruções básicas
+├── 📄 ROADMAP.md                   Fases 1-5 de desenvolvimento
+├── 📄 INDEX.md                     Índice e guia de navegação
+├── 📄 ARQUIVOS.txt                 Este arquivo
+│
+├── 📄 PERFIL_PAULO.md              👤 Seu perfil (preencha gradativamente)
+├── 📄 SITUACOES_CRITICAS.md        ⚠️ Sociedade problemática + SW Park
+│
+├── 📄 package.json                 Dependências raiz
+├── 📄 .env.example                 Exemplo de variáveis
+├── 📄 .gitignore                   Git ignore patterns
+│
+│
+├── 📁 CLIENT/  (Frontend - React + Vite - Porta 5173)
+│   │
+│   ├── 📄 package.json
+│   ├── 📄 vite.config.js
+│   ├── 📄 index.html               ← HTML principal
+│   │
+│   └── 📁 src/
+│       │
+│       ├── 📄 main.jsx             ← Inicialização React
+│       ├── 📄 App.jsx              ← Tela inicial com módulos
+│       │
+│       ├── 📁 components/          Componentes reutilizáveis
+│       │   └── (a desenvolver)
+│       │       ├── TransactionForm.jsx
+│       │       ├── TransactionList.jsx
+│       │       ├── DashboardCard.jsx
+│       │       └── ...
+│       │
+│       ├── 📁 pages/               Telas/páginas principais
+│       │   └── (a desenvolver)
+│       │       ├── FinancialDashboard.jsx
+│       │       ├── TransactionsPage.jsx
+│       │       ├── PropertiesPage.jsx
+│       │       └── ...
+│       │
+│       ├── 📁 hooks/               React Hooks customizados
+│       │   ├── 📄 useTransactions.js  ✅ PRONTO - Gerencia transações
+│       │   ├── useAccounts.js          (a fazer)
+│       │   ├── useProperties.js        (a fazer)
+│       │   └── ...
+│       │
+│       ├── 📁 utils/               Funções utilitárias
+│       │   ├── 📄 format.js            ✅ PRONTO - Moeda, datas, validação
+│       │   ├── api.js                  (a fazer)
+│       │   ├── helpers.js              (a fazer)
+│       │   └── ...
+│       │
+│       └── 📁 styles/              Estilos CSS
+│           └── 📄 App.css             ✅ PRONTO - Estilos globais
+│
+│
+├── 📁 SERVER/  (Backend - Express + SQLite - Porta 3001)
+│   │
+│   ├── 📄 package.json
+│   ├── 📄 .env                     Variáveis locais
+│   │
+│   └── 📁 src/
+│       │
+│       ├── 📄 server.js            ✅ PRONTO - Express setup
+│       │
+│       ├── 📁 routes/              Endpoints da API
+│       │   ├── transactions.js        (a implementar)
+│       │   ├── accounts.js            (a implementar)
+│       │   ├── categories.js          (a implementar)
+│       │   └── properties.js          (a implementar)
+│       │
+│       ├── 📁 controllers/         Lógica de negócio
+│       │   ├── 📄 transaction_controller.js  ✅ PRONTO - CRUD exemplo
+│       │   ├── account_controller.js         (a fazer)
+│       │   ├── category_controller.js        (a fazer)
+│       │   └── property_controller.js        (a fazer)
+│       │
+│       ├── 📁 models/              Schemas SQL
+│       │   ├── Transaction.js          (a fazer)
+│       │   ├── Account.js              (a fazer)
+│       │   ├── Category.js             (a fazer)
+│       │   └── Property.js             (a fazer)
+│       │
+│       ├── 📁 middleware/          Auth, validação, logging
+│       │   ├── auth.js                 (a fazer)
+│       │   ├── validation.js           (a fazer)
+│       │   └── errorHandler.js         (a fazer)
+│       │
+│       ├── 📁 utils/               Helpers do servidor
+│       │   ├── logger.js               (a fazer)
+│       │   ├── validators.js           (a fazer)
+│       │   └── helpers.js              (a fazer)
+│       │
+│       └── 📁 db/
+│           ├── 📄 init.js          ✅ PRONTO - Criação de tabelas
+│           ├── 📄 opptima.db           Banco SQLite (criado auto)
+│           ├── opptima.db-shm         Arquivo WAL (criado auto)
+│           └── opptima.db-wal         Arquivo WAL (criado auto)
+│
+│
+└── 📁 .CLAUDE/  (Configurações do Claude Code)
+    └── 📁 projects/
+        └── 📁 C--Users-Pimenta-Desktop-Claude-workspace/
+            └── 📁 memory/
+                ├── 📄 MEMORY.md                   Índice de memória
+                ├── 📄 user_profile.md             Seu perfil profissional
+                ├── 📄 opptima_empresa.md          Info da Opptima
+                └── 📄 situacoes_criticas.md       Acompanhamento situações
+
+
+═══════════════════════════════════════════════════════════════════════════════
+   TABELAS DO BANCO DE DADOS (SQLite)
+═══════════════════════════════════════════════════════════════════════════════
+
+transactions
+├── id (INTEGER PRIMARY KEY)
+├── date (TEXT)
+├── category (TEXT)
+├── type (TEXT: receita|despesa)
+├── amount (REAL)
+├── description (TEXT)
+├── status (TEXT: pendente|...)
+├── created_at (DATETIME)
+└── updated_at (DATETIME)
+
+accounts
+├── id (INTEGER PRIMARY KEY)
+├── name (TEXT)
+├── type (TEXT)
+├── balance (REAL)
+└── created_at (DATETIME)
+
+categories
+├── id (INTEGER PRIMARY KEY)
+├── name (TEXT)
+├── type (TEXT: receita|despesa)
+├── color (TEXT)
+└── created_at (DATETIME)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+   ESTATÍSTICAS DO PROJETO
+═══════════════════════════════════════════════════════════════════════════════
+
+Arquivos Criados:        17
+Pastas Estruturadas:     12
+Linhas de Código:        ~800
+Linhas de Documentação:  ~3000
+Status:                  🟡 MVP em desenvolvimento
+Próximo Marco:           Phase 1 - Financial Dashboard
+
+Arquivos ✅ PRONTOS:
+  └─ CLAUDE.md, README.md, ROADMAP.md, INDEX.md
+  └─ PERFIL_PAULO.md, SITUACOES_CRITICAS.md
+  └─ server.js, db/init.js
+  └─ App.jsx, App.css
+  └─ transaction_controller.js
+  └─ useTransactions.js, format.js
+
+Arquivos 🔄 A FAZER:
+  └─ Componentes React (10+)
+  └─ Páginas React (5+)
+  └─ Rotas Express (4+)
+  └─ Controllers Express (3+)
+  └─ Hooks adicionais (3+)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+   GUIA DE NAVEGAÇÃO RÁPIDA
+═══════════════════════════════════════════════════════════════════════════════
+
+QUER FAZER                              VEJA ARQUIVO
+─────────────────────────────────────────────────────────────
+Entender projeto                        → CLAUDE.md
+Ver instruções de setup                 → README.md
+Implementar novo módulo                 → ROADMAP.md
+Entender estrutura                      → INDEX.md ou ARQUIVOS.txt
+Preencher seu perfil                    → PERFIL_PAULO.md
+Acompanhar situações urgentes           → SITUACOES_CRITICAS.md
+
+DESENVOLVEDOR                           VEJA PASTA
+─────────────────────────────────────────────────────────────
+Trabalhar com React                     → client/src/
+Trabalhar com Express                   → server/src/
+Criar novo componente                   → client/src/components/
+Criar nova página                       → client/src/pages/
+Criar novo controller                   → server/src/controllers/
+Adicionar novo hook                     → client/src/hooks/
+Adicionar utilitários                   → client/src/utils/ ou server/src/utils/
+Gerenciar banco                         → server/src/db/
+
+
+═══════════════════════════════════════════════════════════════════════════════
+   COMO USAR ESTE ARQUIVO
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Abra este arquivo quando precisar lembrar a estrutura
+2. Use para navegar rápido para o arquivo/pasta que precisa
+3. Atualizar quando adicionar novos arquivos/pastas
+4. Compartilhe com novos desenvolvedores para onboarding
+
+
+═══════════════════════════════════════════════════════════════════════════════
+Generated: 2026-07-31
+Version: 0.1.0 (MVP)
+For: Paulo Carvalho Pimenta
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "skills": [
+    "https://www.skills.sh/obra/superpowers/brainstorming",
+    "https://www.skills.sh/anthropics/skills/frontend-design"
+  ],
+  "modelOverrides": {
+    "default": "claude-opus-5"
+  },
+  "permissions": {
+    "read": ["**"],
+    "write": ["**"],
+    "bash": {
+      "allow": true
+    }
+  }
+}
